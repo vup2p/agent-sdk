@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "0.0.0.0:${API_PORT:-8020}:8020"
+    environment:
+      ANTHROPIC_API_KEY: ${SAYGM_API_KEY:?Set SAYGM_API_KEY in .env}
+      ANTHROPIC_BASE_URL: https://api.saygm.com
+      ANTHROPIC_CUSTOM_HEADERS: "X-GM-Routing: ${SAYGM_ROUTING:-default}"
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-5-5}
+    volumes:
+      - ./workspace:/workspace

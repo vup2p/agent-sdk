@@ -1,0 +1,8 @@
+.env
+.git
+.agents
+.aws
+.codex
+__pycache__
+*.pyc
+Xuân Bắc
